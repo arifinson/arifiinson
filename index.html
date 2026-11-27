@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arifin Son — Student &amp; Builder, Samarinda</title>
-<meta name="description" content="Arifin Son (Fiin) — a student in Samarinda who builds things on the side. MTs An-Nur Samarinda, strong in ICT, Math, Science, Social Studies and English, and shipping with Next.js, Vercel, Supabase and Convex.">
+<meta name="description" content="Arifin Son (Fiin) — a student in Samarinda who builds things on the side. Grade 8 at MTs An-Nur Samarinda, strong in ICT, Math, Science, Social Studies and English, a PUBG Mobile player, and shipping with Next.js, Vercel, Supabase and Convex.">
 <link rel="icon" type="image/png" href="assets/photo.png">
 <link rel="apple-touch-icon" href="assets/photo.png">
 <meta name="theme-color" content="#EEF0E6">
@@ -21,11 +21,12 @@
     --rule: #C9CDB9;
     --text: #1B2420;
     --dim: #51594F;
-    --faint: #7C8577;
+    --faint: #66705F;
 
     --green: #1F7A4D;
     --green-deep: #15603A;
     --amber: #C9861E;
+    --amber-text: #8A5A0A;
     --clay: #B5482F;
 
     --radius: 3px;
@@ -41,7 +42,7 @@
   }
 
   *{ box-sizing: inherit; margin: 0; padding: 0; }
-  html{ scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html{ scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   body{
     background: var(--paper);
@@ -72,7 +73,10 @@
   }
   @media (max-width: 720px){ .margin-rule{ display: none; } }
 
-  .wrap{ max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  .wrap{
+    max-width: 1020px; margin: 0 auto;
+    padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+  }
   @media (min-width: 721px){ .wrap{ padding: 0 24px 0 84px; } }
 
   /* ---------- nav ---------- */
@@ -124,7 +128,7 @@
     font-family: var(--display); font-size: 23px; font-weight: 600; padding: 16px 4px;
     border-bottom: 1px solid var(--rule);
   }
-  @media (max-width: 720px){
+  @media (max-width: 920px){
     .nav-links{ display: none; }
     .nav-toggle{ display: flex; }
     .nav-mobile[data-mounted]{ display: flex; }
@@ -132,7 +136,7 @@
   }
 
   @media (max-width: 380px){
-    .wrap{ padding-left: 16px; padding-right: 16px; }
+    .wrap{ padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
     .brand{ font-size: 15px; gap: 8px; }
     .brand-mark{ width: 28px; height: 28px; }
     .lang-switch button{ padding: 6px 9px; }
@@ -216,7 +220,7 @@
   .subject-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .subject-icon{ width: 30px; height: 30px; color: var(--green-deep); flex: none; }
   .subject-icon svg{ width: 100%; height: 100%; }
-  .subject-mark{ font-family: var(--mono); font-size: 11px; color: var(--amber); font-weight: 600; }
+  .subject-mark{ font-family: var(--mono); font-size: 11px; color: var(--amber-text); font-weight: 600; }
   .subject-name{ margin-top: 12px; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink); }
   .subject-note{ margin-top: 6px; font-size: 13px; color: var(--dim); line-height: 1.55; }
 
@@ -239,13 +243,18 @@
   }
   .path-row.upcoming .path-card{ border-style: dashed; box-shadow: none; }
   .path-emblem{
-    width: 52px; height: 52px; border-radius: 8px; border: 2px solid var(--ink); background: var(--ink);
+    width: 88px; height: 68px; border-radius: 8px; border: 2px solid var(--ink); background: var(--ink);
     flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
-  .path-emblem img{ width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
-  .path-emblem svg{ width: 60%; height: 60%; color: var(--paper); }
+  /* school crest: wide artwork, so it gets a light tile with padding instead of a dark box */
+  .path-emblem.crest{ background: var(--paper); padding: 6px; }
+  .path-emblem.crest img{ width: 100%; height: 100%; object-fit: contain; }
+  .path-row.current .path-dot{ background: var(--amber); }
+  .path-status.now{ display: inline-flex; align-items: center; gap: 7px; color: var(--green-deep); font-weight: 600; }
+  .path-status.now::before{ content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+  .path-emblem svg{ width: 34%; height: 50%; color: var(--paper); }
   .path-body{ min-width: 0; }
-  .path-level{ font-family: var(--mono); font-size: 11px; color: var(--amber); font-weight: 600; }
+  .path-level{ font-family: var(--mono); font-size: 11px; color: var(--amber-text); font-weight: 600; }
   .path-school{ font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--ink); margin-top: 2px; }
   .path-status{ margin-top: 3px; font-size: 13px; color: var(--dim); }
 
@@ -266,7 +275,7 @@
   .tool-badge img{ width: 56%; height: 56%; object-fit: contain; }
   .tool-badge.text-badge{ font-family: var(--mono); font-weight: 600; font-size: 17px; color: var(--ink); letter-spacing: -0.02em; }
   .tool-item span{ font-size: 12.5px; font-weight: 600; color: var(--text); }
-  .tool-item small{ display: block; font-family: var(--mono); font-size: 10px; color: var(--amber); font-weight: 600; margin-top: -4px; }
+  .tool-item small{ display: block; font-family: var(--mono); font-size: 10px; color: var(--amber-text); font-weight: 600; margin-top: -4px; }
 
   /* ---------- logbook / work ---------- */
   .log-entry{
@@ -281,7 +290,31 @@
   .log-title{ font-weight: 600; font-size: 15.5px; color: var(--ink); }
   .log-co{ color: var(--green-deep); }
   .log-desc{ margin-top: 4px; font-size: 13.5px; color: var(--dim); line-height: 1.6; }
+  .log-logo{ object-fit: contain; }
   @media (max-width: 560px){ .log-entry{ grid-template-columns: 1fr; gap: 6px; } }
+
+  /* ---------- gaming ---------- */
+  .game-card{
+    display: grid; grid-template-columns: 220px 1fr; border: 2px solid var(--ink); border-radius: 8px;
+    overflow: hidden; background: var(--paper); box-shadow: var(--shadow-hard);
+  }
+  .game-art{ background: #000; border-right: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+  .game-art img{ width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+  .game-info{ padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+  .game-tag{ font-family: var(--mono); font-size: 11.5px; color: var(--amber-text); font-weight: 600; }
+  .game-title{ font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--ink); }
+  .game-desc{ font-size: 14px; color: var(--dim); line-height: 1.65; max-width: 56ch; }
+  .game-stickers{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .game-sticker{
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; background: var(--paper-2);
+  }
+  @media (max-width: 640px){
+    .game-card{ grid-template-columns: 1fr; }
+    .game-art{ border-right: 0; border-bottom: 2px solid var(--ink); }
+    .game-art img{ aspect-ratio: 16 / 9; object-fit: contain; }
+    .game-info{ padding: 20px 18px; }
+  }
 
   /* ---------- track ---------- */
   .track-card{
@@ -333,6 +366,12 @@
   html[data-lang="en"] .id-text{ display: none; }
   html[data-lang="id"] .en-text{ display: none; }
 
+  @media (hover: none){
+    .subject-card:hover, .social:hover, .btn-fill:hover, .btn-line:hover{ transform: none; box-shadow: var(--shadow-hard-sm); }
+    .btn-fill:hover, .btn-line:hover{ box-shadow: none; }
+    .tool-item:hover .tool-badge{ transform: none; box-shadow: var(--shadow-hard-sm); }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
@@ -348,6 +387,12 @@
     .nav-toggle{ width: 42px; height: 42px; }
     .lang-switch button{ padding: 8px 12px; }
     .social{ padding: 16px; }
+  }
+  @media (max-width: 420px){
+    .path-row{ grid-template-columns: 40px 1fr; gap: 12px; }
+    .path-card{ padding: 14px; gap: 12px; flex-wrap: wrap; }
+    .path-emblem{ width: 76px; height: 58px; }
+    .path-school{ font-size: 16px; }
   }
   @media (max-width: 340px){
     .id-name{ font-size: clamp(26px, 9vw, 34px); }
@@ -442,6 +487,7 @@
       <a href="#path"><span class="en-text">Education</span><span class="id-text">Pendidikan</span></a>
       <a href="#toolbox"><span class="en-text">Toolbox</span><span class="id-text">Perkakas</span></a>
       <a href="#logbook"><span class="en-text">Logbook</span><span class="id-text">Catatan</span></a>
+      <a href="#gaming"><span class="en-text">Gaming</span><span class="id-text">Gaming</span></a>
       <a href="#elsewhere"><span class="en-text">Elsewhere</span><span class="id-text">Lainnya</span></a>
     </div>
     <div class="nav-right">
@@ -462,6 +508,7 @@
   <a href="#path"><span class="en-text">Education</span><span class="id-text">Pendidikan</span></a>
   <a href="#toolbox"><span class="en-text">Toolbox</span><span class="id-text">Perkakas</span></a>
   <a href="#logbook"><span class="en-text">Logbook</span><span class="id-text">Catatan</span></a>
+      <a href="#gaming"><span class="en-text">Gaming</span><span class="id-text">Gaming</span></a>
   <a href="#elsewhere"><span class="en-text">Elsewhere</span><span class="id-text">Lainnya</span></a>
 </div>
 
@@ -491,8 +538,8 @@
       </div>
       <h1 class="id-name">Arifin Son <em>“Fiin”</em></h1>
       <p class="id-lede">
-        <span class="en-text">A student in <b>Samarinda, East Kalimantan</b> who spends the rest of the day building things. I'm founder of <b>Telosion Inc.</b>, and before that ran <b>NexBlox</b> for two years — shipping with Next.js, Vercel, Supabase and Convex.</span>
-        <span class="id-text">Seorang pelajar di <b>Samarinda, Kalimantan Timur</b> yang sisa harinya dipakai untuk membangun sesuatu. Sekarang jadi pendiri <b>Telosion Inc.</b>, dan sebelumnya menjalankan <b>NexBlox</b> selama dua tahun — membangun dengan Next.js, Vercel, Supabase, dan Convex.</span>
+        <span class="en-text">A student in <b>Samarinda, East Kalimantan</b> who spends the rest of the day building things. I'm founder of <b>TelosForge Inc.</b>, and before that ran <b>NexBlox</b> for two years — shipping with Next.js, Vercel, Supabase and Convex.</span>
+        <span class="id-text">Seorang pelajar di <b>Samarinda, Kalimantan Timur</b> yang sisa harinya dipakai untuk membangun sesuatu. Sekarang jadi pendiri <b>TelosForge Inc.</b>, dan sebelumnya menjalankan <b>NexBlox</b> selama dua tahun — membangun dengan Next.js, Vercel, Supabase, dan Convex.</span>
       </p>
 
       <dl class="id-fields">
@@ -506,7 +553,7 @@
         </div>
         <div class="id-field">
           <dt><span class="en-text">Status</span><span class="id-text">Status</span></dt>
-          <dd><span class="en-text">Student &amp; indie builder</span><span class="id-text">Pelajar &amp; indie builder</span></dd>
+          <dd><span class="en-text">Grade 8 student &amp; indie builder</span><span class="id-text">Pelajar kelas 8 &amp; indie builder</span></dd>
         </div>
         <div class="id-field">
           <dt><span class="en-text">Languages</span><span class="id-text">Bahasa</span></dt>
@@ -588,7 +635,7 @@
     <div class="sec-head reveal">
       <div class="sec-tag"><span class="en-text">Education</span><span class="id-text">Pendidikan</span></div>
       <h2><span class="en-text">The route so far</span><span class="id-text">Perjalanan sejauh ini</span></h2>
-      <p><span class="en-text">Three stops — two behind me, one coming up.</span><span class="id-text">Tiga perhentian — dua sudah dilewati, satu lagi menyusul.</span></p>
+      <p><span class="en-text">Three stops — one behind me, one I'm on right now, one coming up.</span><span class="id-text">Tiga perhentian — satu sudah dilewati, satu sedang dijalani, satu lagi menyusul.</span></p>
     </div>
 
     <div class="path reveal">
@@ -606,14 +653,14 @@
         </div>
       </div>
 
-      <div class="path-row">
+      <div class="path-row current">
         <div class="path-rail"><div class="path-dot">SMP</div><div class="path-line"></div></div>
         <div class="path-card">
-          <div class="path-emblem"><img src="assets/logos/an-nur-logo.png" alt="MTs An-Nur Samarinda crest"></div>
+          <div class="path-emblem crest"><img src="assets/logos/an-nur-logo.png" width="440" height="345" alt="MTs An-Nur Samarinda crest"></div>
           <div class="path-body">
             <div class="path-level"><span class="en-text">JUNIOR HIGH SCHOOL</span><span class="id-text">SEKOLAH MENENGAH PERTAMA</span></div>
             <div class="path-school">MTs An-Nur Samarinda</div>
-            <div class="path-status"><span class="en-text">Completed</span><span class="id-text">Selesai</span></div>
+            <div class="path-status now"><span class="en-text">In progress · Grade 8</span><span class="id-text">Sedang berjalan · Kelas 8</span></div>
           </div>
         </div>
       </div>
@@ -703,9 +750,9 @@
       <div class="log-entry">
         <div class="log-when now">2027 — <span class="en-text">now</span><span class="id-text">sekarang</span></div>
         <div class="log-card">
-          <img class="log-logo" src="assets/logos/telosion-logo.png" alt="Telosion Inc. logo">
+          <img class="log-logo" src="assets/logos/telosforge.png" alt="TelosForge Inc. logo">
           <div>
-            <div class="log-title"><span class="en-text">CEO at</span><span class="id-text">CEO di</span> <span class="log-co">Telosion Inc.</span></div>
+            <div class="log-title"><span class="en-text">CEO at</span><span class="id-text">CEO di</span> <span class="log-co">TelosForge Inc.</span></div>
             <div class="log-desc"><span class="en-text">Current project, leading product and engineering end to end — after school hours.</span><span class="id-text">Proyek saat ini, memimpin produk dan engineering dari ujung ke ujung — di luar jam sekolah.</span></div>
           </div>
         </div>
@@ -716,8 +763,35 @@
           <img class="log-logo" src="assets/logos/nexblox-logo.png" alt="NexBlox logo">
           <div>
             <div class="log-title"><span class="en-text">CEO at</span><span class="id-text">CEO di</span> <span class="log-co">NexBlox</span></div>
-            <div class="log-desc"><span class="en-text">Ran it for two years before moving on to found Telosion Inc.</span><span class="id-text">Dijalankan selama dua tahun sebelum beralih mendirikan Telosion Inc.</span></div>
+            <div class="log-desc"><span class="en-text">Ran it for two years before moving on to found TelosForge Inc.</span><span class="id-text">Dijalankan selama dua tahun sebelum beralih mendirikan TelosForge Inc.</span></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gaming">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag"><span class="en-text">Gaming</span><span class="id-text">Gaming</span></div>
+      <h2><span class="en-text">Off the keyboard, on the battlefield</span><span class="id-text">Di luar coding, di medan tempur</span></h2>
+    </div>
+
+    <div class="game-card reveal">
+      <div class="game-art">
+        <img src="assets/logos/pubgm.jpg" width="554" height="554" alt="PUBG Mobile logo">
+      </div>
+      <div class="game-info">
+        <div class="game-tag"><span class="en-text">MOBILE GAMER</span><span class="id-text">PEMAIN GAME MOBILE</span></div>
+        <div class="game-title">PUBG Mobile</div>
+        <p class="game-desc">
+          <span class="en-text">I play PUBG Mobile (PUBGM) and I'm good at it — not just with good aim, but with strategy: reading the map, choosing where to drop and planning every move before the circle closes.</span>
+          <span class="id-text">Aku pemain PUBG Mobile (PUBGM) dan jago bermain — bukan cuma soal aim, tapi juga strategi: membaca peta, memilih tempat mendarat, dan merencanakan setiap langkah sebelum zona menutup.</span>
+        </p>
+        <div class="game-stickers">
+          <span class="game-sticker"><span class="en-text">SKILLED PLAYER</span><span class="id-text">PEMAIN JAGO</span></span>
+          <span class="game-sticker"><span class="en-text">STRATEGIC THINKER</span><span class="id-text">PINTAR STRATEGI</span></span>
         </div>
       </div>
     </div>
@@ -879,7 +953,7 @@
       a.addEventListener('click', function(){ setOpen(false); });
     });
     window.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
-    window.addEventListener('resize', function(){ if(window.innerWidth > 720) setOpen(false); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 920) setOpen(false); });
   })();
 
   // language switch — auto-detected from the visitor's country (Indonesia → ID,

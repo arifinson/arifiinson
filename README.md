@@ -10,7 +10,7 @@ toolbox of the languages and platforms used.
 
 - Full visual rebuild (new layout, type system and color palette) — not an
   edit of the previous version.
-- Education timeline: SDN 011 Samarinda Utara → MTs An-Nur Samarinda → SMA
+- Education timeline: SDN 011 Samarinda Utara → MTs An-Nur Samarinda (currently Grade 8) → SMA
   (not decided yet), with the real MTs An-Nur crest.
 - A "report card" of favourite subjects: ICT, Mathematics, Science, Social
   Studies and English.
@@ -34,7 +34,7 @@ toolbox of the languages and platforms used.
 
 - `index.html` — the whole page (single file, no build step, no external
   JS framework)
-- `assets/logos/` — Telosion Inc., NexBlox and MTs An-Nur Samarinda logos
+- `assets/logos/` — TelosForge Inc., NexBlox, MTs An-Nur Samarinda and PUBG Mobile logos
 - `assets/icons/` — language/framework and platform icons used in the
   toolbox
 
